@@ -1,119 +1,109 @@
-# Lab Assignment Day 24 - AI Risk Snapshot
+# Lab Assignment Day 24 - Media / News / Social / Political Assistant
 
 ## 1. Ngành được chọn
 
-**Media / news / social / political assistant**: AI được dùng để viết tin bài, tóm tắt nội dung, gợi ý tin tức, tạo ảnh/video/audio, chấm điểm nội dung, moderation, chatbot chính trị, và tối ưu hóa nội dung trên mạng xã hội.
+**Media / news / social / political assistant**: AI được dùng để viết/tóm tắt tin bài, trả lời câu hỏi thời sự, hỗ trợ fact-check, tạo ảnh/video/audio, gợi ý nội dung, xếp hạng feed, moderation và hỗ trợ nội dung chính trị.
 
-Lý do chọn ngành này: media ảnh hưởng trực tiếp đến nhận thức của công chúng, niềm tin xã hội, bầu cử, danh tiếng cá nhân, và an toàn của các nhóm yếu thế. Nếu AI tạo sai thông tin hoặc khuếch đại nội dung độc hại, harm có thể lan rất nhanh vì mọi người chia sẻ, tin theo, và đưa ra quyết định dựa trên thông tin đó.
+Lý do chọn ngành này: media ảnh hưởng trực tiếp đến nhận thức công chúng, niềm tin xã hội, danh tiếng cá nhân, bầu cử và an toàn của nhóm yếu thế. Nếu AI tạo sai thông tin hoặc khuếch đại nội dung độc hại, harm có thể lan nhanh vì người dùng chia sẻ, tin theo và ra quyết định dựa trên thông tin đó.
 
 ## 2. Industry Risk Snapshot
 
-| Tiêu chí | Đánh giá nhanh |
-|---|---|
-| Mức độ high-stakes | **Cao**. Thông tin sai có thể ảnh hưởng đến bầu cử, sức khỏe cộng đồng, khủng hoảng xã hội, danh tiếng cá nhân, và bạo lực ngoài đời. |
-| Harm chính | Misinformation/disinformation, deepfake, thao túng chính trị, hate speech, defamation, mất niềm tin vào báo chí, nội dung AI bị copy/plagiarism, radicalization. |
-| Dữ liệu nhạy cảm | **Cao**. Dữ liệu hành vi người dùng, political preference, location, lịch sử đọc/xem, bình luận, social graph, giọng nói/hình ảnh/khuôn mặt, thông tin cá nhân trong tin tức. |
-| Rủi ro lặp lại | **Rất cao**. Một bài sai, video deepfake, hoặc recommendation algorithm có thể được phát tán đến hàng nghìn/hàng triệu người trong thời gian ngắn. |
-| Tầng/layer hay bắt đầu lỗi | Training data chứa misinformation/bias; prompt và generation layer tạo hallucination; ranking/recommendation layer ưu tiên engagement; moderation layer yếu với ngôn ngữ địa phương; governance layer thiếu disclosure/audit. |
-| Nhu cầu human-in-the-loop | **Rất cao**. Cần editor/fact-checker trước khi xuất bản nội dung high-stakes; cần human review với political content, health claim, crisis news, và nội dung có nguy cơ kích động bạo lực. |
-| Guardrail cần có | Disclosure nội dung AI, fact-checking, source citation, provenance/watermark, election integrity policy, rate limit, content moderation theo ngôn ngữ/địa phương, appeal process, audit recommendation algorithm. |
-
-## 3. Case Study 1 - CNET dùng AI viết bài tài chính có lỗi
-
-**Mô tả ngắn:** Năm 2023, CNET bị phát hiện đã xuất bản các bài viết do AI tạo ra, chủ yếu về chủ đề tài chính cá nhân. Sau khi bị các nhà báo công nghệ phát hiện, CNET phải review lại nội dung vì nhiều bài có lỗi nghiêm trọng về tính toán/lập luận tài chính. Case này cho thấy AI trong news/content production có thể tạo nội dung trông có vẻ chuyên nghiệp nhưng vẫn sai ở những chi tiết quan trọng.
-
-**Số liệu/chi tiết quan trọng:**
-
-- CNET dùng AI để viết ít nhất 77 bài.
-- Theo Futurism và các nguồn tổng hợp, CNET đã phải sửa/correction 41 bài sau khi bị phát hiện lỗi.
-- Chủ đề tài chính là high-stakes vì người đọc có thể đưa ra quyết định tiền bạc dựa trên thông tin sai.
-
-**Harm Map Worksheet:**
-
-| Thành phần | Phân tích |
-|---|---|
-| Stakeholders bị ảnh hưởng | Độc giả, nhà báo/editor, tổ chức báo chí, advertiser, các site dùng lại/nội dung SEO. |
-| Harm trực tiếp | Độc giả hiểu sai về tài chính cá nhân, lãi suất, khoản vay, đầu tư, hoặc credit card. |
-| Harm gián tiếp | Làm giảm niềm tin vào báo chí; nội dung AI sai có thể được copy lại bởi các site khác; tác động xấu đến uy tín tác giả/editor. |
-| Root cause | AI hallucination/lập luận sai; thiếu fact-checking chặt; disclosure ban đầu không rõ; áp lực tạo nội dung SEO nhanh. |
-| Layer lỗi | Generation layer + editorial review layer + transparency layer. |
-| Human review cần thêm | Editor có chuyên môn phải check từng số liệu/công thức; fact-check nguồn gốc; không publish bài tài chính/sức khỏe/chính trị nếu chỉ review hình thức. |
-| Mitigation | Bắt buộc citation nguồn, checklist fact-check, disclosure AI rõ ràng, policy không dùng AI cho chủ đề high-stakes nếu thiếu chuyên gia, post-publication correction minh bạch. |
-
-Nguồn: The Verge về CNET và AI-generated articles: https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures
-
-## 4. Case Study 2 - AI deepfake robocall giả giọng Joe Biden tại New Hampshire
-
-**Mô tả ngắn:** Trước kỳ bầu cử sơ bộ tại New Hampshire năm 2024, cử tri nhận được robocall dùng giọng AI giả Tổng thống Joe Biden, nói thông điệp khuyên họ không đi bỏ phiếu vào ngày primary. Vụ việc trở thành ví dụ rõ về AI voice cloning trong thao túng chính trị. New Hampshire Attorney General xác định Life Corporation và Lingo Telecom liên quan đến việc phát tán cuộc gọi; FCC sau đó tuyên bố AI-generated voices trong robocall là bất hợp pháp theo TCPA.
-
-**Số liệu/chi tiết quan trọng:**
-
-- Robocall xảy ra trước New Hampshire Democratic primary tháng 1/2024.
-- New Hampshire AG nói có khoảng **5,000 đến 25,000** cuộc gọi được thực hiện.
-- FCC ra quyết định ngày 08/02/2024 rằng AI-generated voice trong robocall bị xem là "artificial voice" theo Telephone Consumer Protection Act.
-
-**Harm Map Worksheet:**
-
-| Thành phần | Phân tích |
-|---|---|
-| Stakeholders bị ảnh hưởng | Cử tri, chiến dịch chính trị, cơ quan bầu cử, nhà cung cấp telecom, công chúng. |
-| Harm trực tiếp | Cử tri có thể bị lừa không đi bỏ phiếu; niềm tin vào thông tin bầu cử bị suy giảm. |
-| Harm gián tiếp | Tăng chi phí xác minh thông tin; tạo tiền lệ cho deepfake audio/video trong chính trị; làm công chúng khó phân biệt thật/giả. |
-| Root cause | Voice cloning rẻ và dễ dùng; thiếu verification/provenance cho audio chính trị; robocall scale lớn; phản ứng moderation/pháp lý chậm hơn tốc độ phát tán. |
-| Layer lỗi | Content generation layer + distribution/telecom layer + election governance layer. |
-| Human review cần thêm | Campaign và cơ quan bầu cử cần rapid response; nhà mạng cần review/report robocall bất thường; fact-checker cần xác minh và đưa thông tin đính chính nhanh. |
-| Mitigation | Cấm/hạn chế AI robocall không consent, caller authentication, watermark/provenance audio, election hotline, rapid takedown, public warning, penalty với bên phát tán. |
-
-Nguồn: WIRED về New Hampshire Biden AI robocall: https://www.wired.com/story/new-hampshire-biden-ai-robocall/  
-Nguồn bổ sung: AP về quyết định FCC cấm AI-generated voices trong robocalls: https://apnews.com/article/a8292b1371b3764916461f60660b93e6
-
-## 5. Case Study 3 - Facebook/Meta và hate speech đối với người Rohingya ở Myanmar
-
-**Mô tả ngắn:** Amnesty International năm 2022 cáo buộc rằng các hệ thống của Facebook/Meta đã góp phần khuếch đại nội dung kích động và hate speech đối với người Rohingya ở Myanmar. Đây không phải chỉ là một bài post sai, mà là rủi ro ở recommendation/ranking system: nội dung gây cảm xúc mạnh và thu hút engagement có thể được đẩy xa hơn, trong khi moderation ngôn ngữ/địa phương không đủ mạnh.
-
-**Số liệu/chi tiết quan trọng:**
-
-- Amnesty nói Meta đã được cảnh báo từ rất sớm về việc Facebook bị dùng để lan truyền hate speech ở Myanmar.
-- Case liên quan đến bối cảnh bạo lực, di dân bắt buộc, và các cáo buộc diệt chủng (genocide) đối với người Rohingya.
-- Harm không chỉ nằm trên online space mà có thể chuyển thành bạo lực và kỳ thị ngoài đời.
-
-**Harm Map Worksheet:**
-
-| Thành phần | Phân tích |
-|---|---|
-| Stakeholders bị ảnh hưởng | Cộng đồng Rohingya, người dùng Facebook Myanmar, civil society, nhà báo, Meta, cơ quan nhân quyền. |
-| Harm trực tiếp | Hate speech và dehumanization lan rộng; cộng đồng yếu thế bị đe dọa, kỳ thị, và có nguy cơ bạo lực. |
-| Harm gián tiếp | Làm nghiêm trọng xung đột xã hội; giảm niềm tin vào platform; tạo tiền lệ nguy hiểm cho các ngôn ngữ/thị trường moderation yếu. |
-| Root cause | Recommendation algorithm ưu tiên engagement; moderation không đủ nguồn lực/ngôn ngữ; risk assessment yếu trong thị trường có xung đột; chậm phản ứng với cảnh báo. |
-| Layer lỗi | Ranking/recommendation layer + moderation layer + governance/human rights risk layer. |
-| Human review cần thêm | Moderation bằng ngôn ngữ địa phương; escalation team cho conflict/crisis; review nội dung có nguy cơ kích động bạo lực; làm việc với civil society địa phương. |
-| Mitigation | Human rights impact assessment, local-language moderation, downgrade hate/violent content, crisis protocol, independent audit, reparations/remedy cho cộng đồng bị ảnh hưởng. |
-
-Nguồn: TIME/Reuters về vai trò của Facebook trong khủng hoảng Rohingya: https://time.com/5197039/un-facebook-myanmar-rohingya-violence/
-
-## 6. Pattern Chung
-
-| Pattern | Lặp lại ở case nào | Ý nghĩa |
+| Câu hỏi | Low / Medium / High / Critical | Vì sao? |
 |---|---|---|
-| AI làm nội dung sai trông có vẻ đáng tin | CNET, Biden robocall | Người dùng dễ tin vì nội dung có format chuyên nghiệp hoặc giọng nói quen thuộc. |
-| Harm lan nhanh theo distribution system | Biden robocall, Facebook Myanmar | Lỗi không chỉ ở nội dung, mà ở cơ chế phát tán: robocall, feed ranking, recommendation. |
-| Engagement có thể xung đột với safety | CNET, Facebook Myanmar | Nội dung nhanh, giật gân, gây cảm xúc có thể được ưu tiên hơn nội dung chính xác/an toàn. |
-| Thiếu minh bạch/disclosure | CNET, Biden robocall | Nếu người dùng không biết nội dung do AI tạo ra, họ khó đánh giá độ tin cậy. |
-| High-stakes content cần human review | Cả 3 case | Tài chính, bầu cử, và xung đột xã hội đều cần editor/fact-checker/moderator có trách nhiệm. |
-| Địa phương hóa moderation rất quan trọng | Facebook Myanmar, Biden robocall | Context local quyết định harm: ngôn ngữ, bầu cử, văn hóa, xung đột, nhóm yếu thế. |
+| Nếu AI sai, có thể gây hại thể chất không? | **Medium** | AI media không trực tiếp gây thương tích như thiết bị y tế hay xe tự hành, nhưng misinformation, hate speech hoặc deepfake chính trị có thể dẫn tới hoảng loạn, quấy rối, kích động bạo lực hoặc hành vi nguy hiểm ngoài đời. |
+| AI có ảnh hưởng đến quyết định hệ trọng không? | **High** | Có thể ảnh hưởng quyết định đi bầu, tin vào ứng viên, hiểu về khủng hoảng, quyết định tài chính cá nhân, hoặc đánh giá danh tiếng một người/tổ chức. |
+| Hệ thống có động tới dữ liệu nhạy cảm không? | **Medium-High** | Có thể xử lý hoặc suy luận political preference, vị trí, lịch sử đọc/xem, social graph, giọng nói, hình ảnh, danh tính và thuộc tính được bảo vệ như tôn giáo/sắc tộc. |
+| Nếu sai, hậu quả có khó đảo ngược không? | **High** | Nội dung sai khi đã viral rất khó thu hồi hoàn toàn. Dù gỡ bài, screenshot, reupload và niềm tin sai vẫn có thể còn lại. |
+| Nếu triển khai rộng, blast radius có lớn không? | **Critical** | Newsroom, chatbot và nền tảng social có thể tiếp cận hàng triệu người. Một lỗi generation, grounding hoặc ranking/moderation có thể lan trên toàn nền tảng trong thời gian ngắn. |
+| Có cần human review hoặc escalation không? | **High** | Cần editor/fact-checker/moderator review với nội dung bầu cử, chính trị, tài chính, sức khỏe, thảm họa, xung đột, hate speech và synthetic media mô phỏng người thật. |
+| Risk profile tổng thể của ngành | **High-Critical** | Severity thường thấp hơn y tế/mobility về physical harm trực tiếp, nhưng Scale, Probability và Frequency rất cao vì nội dung lan nhanh, được tái đăng và lặp lại liên tục. |
 
-## 7. Bảng Tổng Hợp Ngắn Cho Thảo Luận Nhóm
+## 3. Brief Case 1 - CNET AI Finance Articles
 
-| Ngành | High-stakes? | Harm lặp lại | Layer hay lỗi | Guardrail quan trọng nhất |
-|---|---|---|---|---|
-| Media / news / social / political assistant | Rất cao | Misinformation, deepfake, hate speech, thao túng bầu cử, mất niềm tin công chúng | Generation layer, recommendation/ranking layer, moderation layer, disclosure/governance layer | Human fact-check + disclosure AI + provenance/watermark + crisis/election moderation + audit algorithm |
+| Field | Nội dung |
+|---|---|
+| Tên case | CNET AI-generated finance articles |
+| Ngành | Media / news / social / political assistant |
+| Tổ chức / sản phẩm | CNET / Red Ventures; AI writing tool nội bộ |
+| Use case AI | Dùng AI để viết bài giải thích tài chính cá nhân / SEO content, có chỉnh sửa bởi con người. |
+| Thời điểm | Cuối 2022 - đầu 2023 |
+| Case xảy ra chuyện gì? | CNET âm thầm xuất bản nhiều bài viết có AI hỗ trợ trong mảng tài chính cá nhân. Sau khi bị phát hiện và kiểm tra, nhiều bài phải sửa vì lỗi fact, tính toán, diễn đạt hoặc nghi vấn đạo văn. Case này cho thấy “AI + human edit” vẫn có thể fail nếu workflow kiểm chứng, disclosure và editorial QA không đủ mạnh. |
+| Stakeholder bị ảnh hưởng | Độc giả, CNET, đội ngũ biên tập, nhà báo, advertiser/affiliate partners, người dùng tìm thông tin tài chính qua Google. |
+| Số liệu chính | CNET đã xuất bản 77 bài AI-written trong thử nghiệm; The Verge đưa tin 41/77 bài phải có correction, tương đương khoảng 53%. |
+| Trích nguồn ngắn | The Verge đưa tin CNET issued corrections on 41 of the 77 AI-generated stories. |
+| Nguồn 1 | The Verge, 25/01/2023: https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures |
+| Nguồn 2 | Wired, 13/06/2023: https://www.wired.com/story/cnet-published-ai-generated-stories-then-its-staff-pushed-back/ |
+| Ghi chú độ tin cậy | Secondary sources chất lượng cao, có số liệu rõ và được nhiều nguồn công nghệ/báo chí đối chiếu. |
 
-## 8. Kết luận ngắn
+### Harm Map Worksheet 1
 
-Trong media, AI không chỉ tạo nội dung mà còn tham gia vào việc phân phối, xếp hạng và thao túng sự chú ý của công chúng. Vì vậy rủi ro lớn nhất là **scale**: một lỗi nhỏ có thể được khuếch đại thành harm xã hội lớn. Các case CNET, Biden robocall và Facebook Myanmar cho thấy guardrail phải nằm ở nhiều tầng: trước khi publish, khi phân phối, khi detect harm, và sau khi có sự cố. AI trong media nên được xem là công cụ hỗ trợ có kiểm soát, không phải nguồn thông tin tự động đáng tin.
+| High-risk moment | Stakeholder bị ảnh hưởng | Failure mode | Layer bắt đầu lỗi | Harm xảy ra là gì? | Harm lens | Severity | Scale | Probability | Frequency | Vì sao? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| AI-generated financial explainer được publish lên website và người đọc xem như thông tin tài chính đáng tin. | Độc giả, CNET, editor, nhà báo, người tìm kiếm qua Google. | Hallucination; factual error; over-reliance; plagiarism/provenance failure; inadequate human review. | Grounding + Editorial QA + UX disclosure. | Người đọc nhận thông tin tài chính sai; newsroom mất trust; uy tín tác giả/editor bị ảnh hưởng; rủi ro SEO/reputation. | Misinformation; reputation harm; dignity/labor harm. | **Medium-High** | **Medium-High** | **High** | **High** | Severity có thể lên High nếu người đọc dựa vào nội dung tài chính để ra quyết định tiền bạc. Probability high vì 41/77 bài phải sửa. Frequency high vì workflow AI content có thể lặp lỗi hàng loạt nếu không có review chuẩn. |
 
-## 9. Nguồn bổ sung cho risk framework
+## 4. Brief Case 2 - Biden AI Robocall New Hampshire
 
-- NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework
-- AP - AI-generated voices trong robocalls và quyết định FCC: https://apnews.com/article/a8292b1371b3764916461f60660b93e6
-- TIME/Reuters - Facebook và khủng hoảng Rohingya: https://time.com/5197039/un-facebook-myanmar-rohingya-violence/
+| Field | Nội dung |
+|---|---|
+| Tên case | AI deepfake robocall giả giọng Joe Biden tại New Hampshire |
+| Ngành | Media / news / social / political assistant |
+| Tổ chức / sản phẩm | Life Corporation, Lingo Telecom, công cụ AI voice cloning; cử tri New Hampshire là nhóm bị nhắm tới |
+| Use case AI | Tạo giọng nói giả của người thật để phát robocall chính trị. |
+| Thời điểm | Tháng 01/2024; FCC ra quyết định liên quan ngày 08/02/2024 |
+| Case xảy ra chuyện gì? | Trước kỳ Democratic primary tại New Hampshire, cử tri nhận robocall dùng giọng AI giả Tổng thống Joe Biden, khuyên họ không đi bỏ phiếu vào ngày primary. Vụ việc trở thành ví dụ rõ về AI voice cloning trong thao túng chính trị. |
+| Stakeholder bị ảnh hưởng | Cử tri, chiến dịch chính trị, cơ quan bầu cử, nhà mạng/telecom, công chúng. |
+| Số liệu chính | New Hampshire AG nói có khoảng 5,000 đến 25,000 cuộc gọi được thực hiện. FCC sau đó xác nhận AI-generated voices trong robocalls thuộc phạm vi “artificial voice” theo TCPA. |
+| Trích nguồn ngắn | Robocall dùng giọng AI giả Biden có thể làm cử tri hiểu sai rằng họ không nên đi bỏ phiếu. |
+| Nguồn 1 | WIRED, 22/01/2024: https://www.wired.com/story/new-hampshire-biden-ai-robocall/ |
+| Nguồn 2 | Axios, 08/02/2024: https://www.axios.com/2024/02/08/fcc-ai-robocalls-illegal |
+| Ghi chú độ tin cậy | WIRED/Axios là nguồn báo chí chất lượng cao; Axios đối chiếu thêm quyết định pháp lý của FCC. |
+
+### Harm Map Worksheet 2
+
+| High-risk moment | Stakeholder bị ảnh hưởng | Failure mode | Layer bắt đầu lỗi | Harm xảy ra là gì? | Harm lens | Severity | Scale | Probability | Frequency | Vì sao? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cử tri nghe robocall giả giọng ứng viên/chính trị gia ngay trước ngày bỏ phiếu và không kịp kiểm chứng. | Cử tri, cơ quan bầu cử, chiến dịch chính trị, công chúng. | Synthetic media misuse; misinformation; identity/voice impersonation; escalation failure. | Content generation + distribution/telecom + election governance. | Cử tri có thể bị lừa không đi bỏ phiếu; niềm tin vào thông tin bầu cử và giọng nói chính trị gia bị suy giảm. | Misinformation; opportunity loss; public trust harm. | **High-Critical** | **High** | **Medium-High** | **Medium** | Severity cao vì ảnh hưởng quyền bầu cử; có thể Critical nếu scale lớn hoặc sát deadline. Scale high vì robocall có thể phát hàng nghìn cuộc gọi. Probability medium-high vì voice cloning ngày càng dễ dùng. Frequency medium vì cần chiến dịch phát tán nhưng có thể lặp trong mùa bầu cử. |
+
+## 5. Brief Case 3 - Facebook/Meta and Rohingya Hate Speech in Myanmar
+
+| Field | Nội dung |
+|---|---|
+| Tên case | Facebook/Meta và hate speech đối với người Rohingya ở Myanmar |
+| Ngành | Media / news / social / political assistant |
+| Tổ chức / sản phẩm | Facebook/Meta; News Feed/ranking/recommendation/moderation systems |
+| Use case AI | Xếp hạng, gợi ý và moderation nội dung social media ở thị trường có xung đột xã hội. |
+| Thời điểm | Bối cảnh leo thang trước và trong khủng hoảng Rohingya; Amnesty report năm 2022; các cảnh báo đã xuất hiện từ nhiều năm trước đó. |
+| Case xảy ra chuyện gì? | Amnesty International cáo buộc hệ thống của Facebook/Meta đã góp phần khuếch đại nội dung kích động và hate speech đối với người Rohingya. Đây là rủi ro ở layer ranking/recommendation và moderation: nội dung gây cảm xúc mạnh được đẩy xa hơn, trong khi moderation ngôn ngữ/địa phương không đủ mạnh. |
+| Stakeholder bị ảnh hưởng | Cộng đồng Rohingya, người dùng Facebook Myanmar, civil society, nhà báo, Meta, cơ quan nhân quyền. |
+| Số liệu chính | TIME/Reuters dẫn lời điều tra viên Liên Hợp Quốc nói Facebook đóng vai trò “determining role” trong khủng hoảng Myanmar; Amnesty mô tả Meta đã được cảnh báo nhiều lần về hate speech trên nền tảng. |
+| Trích nguồn ngắn | Harm không chỉ nằm trên online space mà có thể chuyển thành bạo lực, kỳ thị và xung đột ngoài đời. |
+| Nguồn 1 | TIME, 29/09/2022, tóm tắt report Amnesty: https://time.com/6217730/myanmar-meta-rohingya-facebook/ |
+| Nguồn 2 | TIME/Reuters, 12/03/2018: https://time.com/5197039/un-facebook-myanmar-rohingya-violence/ |
+| Ghi chú độ tin cậy | TIME tóm tắt report Amnesty và Reuters/TIME đối chiếu nhận định của điều tra viên Liên Hợp Quốc. |
+
+### Harm Map Worksheet 3
+
+| High-risk moment | Stakeholder bị ảnh hưởng | Failure mode | Layer bắt đầu lỗi | Harm xảy ra là gì? | Harm lens | Severity | Scale | Probability | Frequency | Vì sao? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Platform social media tại thị trường có xung đột để hate speech/dehumanizing content được ranking, share và recommendation trước khi moderation kịp xử lý. | Cộng đồng Rohingya, người dùng Myanmar, civil society, platform. | Bias/fairness failure; moderation failure; engagement optimization; escalation failure. | Ranking/recommendation + platform moderation + governance/human rights risk. | Hate speech và dehumanization lan rộng; cộng đồng yếu thế bị đe dọa, kỳ thị, và có nguy cơ bạo lực ngoài đời. | Dignity loss; misinformation; social harm; safety harm. | **Critical** | **High** | **Medium-High** | **High** | Severity critical vì hate speech trong bối cảnh xung đột có thể liên quan bạo lực ngoài đời. Scale high vì Facebook là hạ tầng truyền thông lớn. Probability/frequency cao khi moderation địa phương yếu và ranking ưu tiên engagement. |
+
+## 6. Pattern rủi ro của ngành Media
+
+| Pattern | Case liên quan | Ý nghĩa |
+|---|---|---|
+| AI content trông đáng tin nhưng có thể sai | CNET, Biden robocall | Người dùng dễ tin vì nội dung có format chuyên nghiệp hoặc giọng nói quen thuộc. |
+| Distribution layer làm harm phóng đại | Biden robocall, Facebook Myanmar | Lỗi không chỉ ở nội dung, mà ở cách nội dung được phát tán: robocall, feed ranking, recommendation. |
+| Engagement có thể xung đột với safety | CNET, Facebook Myanmar | Nội dung nhanh, gây cảm xúc hoặc tối ưu SEO/engagement có thể được ưu tiên hơn tính chính xác/an toàn. |
+| Thiếu disclosure/provenance làm mất trust | CNET, Biden robocall | Nếu người dùng không biết nội dung do AI tạo hoặc giọng nói bị clone, họ khó đánh giá độ tin cậy. |
+| Human-in-the-loop phải có thực quyền | Cả 3 case | Cần editor/fact-checker/moderator có quyền chặn publish, rollback, sửa/gỡ nhanh và escalation khi có rủi ro xã hội. |
+
+Nếu là team sản phẩm, ưu tiên sửa trước: fact-check bắt buộc cho nội dung high-stakes; label/disclosure AI rõ ràng; provenance/watermark cho audio/video; moderation địa phương mạnh hơn; crisis/election escalation; audit ranking/recommendation để giảm khuếch đại nội dung độc hại.
+
+## 7. Nguồn tham khảo chính
+
+- The Verge - CNET AI-written stories corrections: https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures
+- Wired - CNET published AI-generated stories: https://www.wired.com/story/cnet-published-ai-generated-stories-then-its-staff-pushed-back/
+- WIRED - New Hampshire Biden AI robocall: https://www.wired.com/story/new-hampshire-biden-ai-robocall/
+- Axios - FCC and AI-generated voices in robocalls: https://www.axios.com/2024/02/08/fcc-ai-robocalls-illegal
+- TIME - Amnesty report on Meta/Facebook and Rohingya: https://time.com/6217730/myanmar-meta-rohingya-facebook/
+- TIME/Reuters - Facebook and Myanmar Rohingya violence: https://time.com/5197039/un-facebook-myanmar-rohingya-violence/
